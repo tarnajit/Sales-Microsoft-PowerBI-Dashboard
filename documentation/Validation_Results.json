@@ -1,0 +1,29 @@
+{
+  "rawSales": 6020,
+  "cleanSales": 6000,
+  "missingDiscounts": 0,
+  "uniqueOrders": 3558,
+  "totalRevenue": 234467579.28,
+  "grossProfit": 54741676.03,
+  "unitsSold": 16219,
+  "annualResults": [
+    {
+      "year": 2024,
+      "Revenue": 96837888.238,
+      "Profit": 22169698.238,
+      "Orders": 1532.0,
+      "Units": 7034.0
+    },
+    {
+      "year": 2025,
+      "Revenue": 137629691.038,
+      "Profit": 32571977.788,
+      "Orders": 2026.0,
+      "Units": 9185.0
+    }
+  ],
+  "relationships": 4,
+  "measures": 17,
+  "pages": 3,
+  "visuals": 43
+}

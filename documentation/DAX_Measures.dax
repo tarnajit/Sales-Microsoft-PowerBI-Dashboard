@@ -1,0 +1,63 @@
+DEFINE
+    // Net sales after discounts, excluding tax.
+    MEASURE Sales[Total Revenue] = SUMX(Sales, Sales[Quantity] * Sales[Unit_Price] * (1 - Sales[Discount_Pct]))
+
+    // Total product cost for the selected sales lines.
+    MEASURE Sales[Total Cost] = SUMX(Sales, Sales[Quantity] * Sales[Unit_Cost])
+
+    // Net sales less product cost.
+    MEASURE Sales[Gross Profit] = [Total Revenue] - [Total Cost]
+
+    // Gross profit divided by net sales.
+    MEASURE Sales[Profit Margin %] = DIVIDE([Gross Profit], [Total Revenue])
+
+    // Number of unique orders.
+    MEASURE Sales[Total Orders] = DISTINCTCOUNT(Sales[Order_ID])
+
+    // Total units sold.
+    MEASURE Sales[Total Units Sold] = SUM(Sales[Quantity])
+
+    // Net sales per unique order in the filter context.
+    MEASURE Sales[Average Order Value] = DIVIDE([Total Revenue], [Total Orders])
+
+    // Sales in the same period of the previous year.
+    MEASURE Sales[Previous Year Revenue] = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('Calendar'[Date]))
+
+    // Revenue change compared to the prior-year period.
+    MEASURE Sales[YoY Revenue Growth %] = DIVIDE([Total Revenue] - [Previous Year Revenue], [Previous Year Revenue])
+
+    // Growth of the latest selected year against the prior year; blank without comparison data.
+    MEASURE Sales[Latest Year Growth %] = VAR RefYear = MAX('Calendar'[Year]) RETURN CALCULATE([YoY Revenue Growth %], KEEPFILTERS('Calendar'[Year] = RefYear))
+
+    // Customers with transactions in the filtered sales data.
+    MEASURE Sales[Active Customers] = DISTINCTCOUNT(Sales[Customer_ID])
+
+    // Net sales per purchasing customer.
+    MEASURE Sales[Revenue per Customer] = DIVIDE([Total Revenue], [Active Customers])
+
+    // Number of stores with sales in the filter context.
+    MEASURE Sales[Active Stores] = DISTINCTCOUNT(Sales[Store_ID])
+
+    // Net sales per active store.
+    MEASURE Sales[Revenue per Store] = DIVIDE([Total Revenue], [Active Stores])
+
+    // Discount weighted by gross sales value.
+    MEASURE Sales[Weighted Discount %] = DIVIDE(SUMX(Sales, Sales[Quantity] * Sales[Unit_Price] * Sales[Discount_Pct]), SUMX(Sales, Sales[Quantity] * Sales[Unit_Price]))
+
+    // Category share of total revenue under the current report filters.
+    MEASURE Sales[Revenue Share %] = DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALLSELECTED(Products[Category])))
+
+    // Number of cleaned fact rows.
+    MEASURE Sales[Sales Lines] = COUNTROWS(Sales)
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Calendar'[Year],
+    "Revenue", [Total Revenue],
+    "Gross Profit", [Gross Profit],
+    "Profit Margin %", [Profit Margin %],
+    "Orders", [Total Orders],
+    "Units Sold", [Total Units Sold],
+    "YoY Growth %", [YoY Revenue Growth %]
+)
+ORDER BY 'Calendar'[Year]

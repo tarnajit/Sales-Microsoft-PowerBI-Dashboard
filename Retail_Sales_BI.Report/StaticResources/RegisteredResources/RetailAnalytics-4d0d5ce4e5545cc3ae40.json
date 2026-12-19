@@ -1,0 +1,16 @@
+{
+  "name": "Retail Analytics",
+  "dataColors": [
+    "#087E8B",
+    "#406D9B",
+    "#E39952",
+    "#6A8D86",
+    "#8A6AA8",
+    "#72A7B5",
+    "#C6A15B",
+    "#A9B5C2"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#183847",
+  "tableAccent": "#087E8B"
+}

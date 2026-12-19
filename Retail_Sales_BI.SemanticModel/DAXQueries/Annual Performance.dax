@@ -1,0 +1,11 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Calendar'[Year],
+    "Revenue", [Total Revenue],
+    "Gross Profit", [Gross Profit],
+    "Profit Margin %", [Profit Margin %],
+    "Orders", [Total Orders],
+    "Units Sold", [Total Units Sold],
+    "YoY Growth %", [YoY Revenue Growth %]
+)
+ORDER BY 'Calendar'[Year]

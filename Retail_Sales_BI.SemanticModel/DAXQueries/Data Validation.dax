@@ -1,0 +1,11 @@
+EVALUATE
+ROW(
+    "Sales Records", COUNTROWS(Sales),
+    "Unique Sales Records", DISTINCTCOUNT(Sales[Sales_Line_ID]),
+    "Total Orders", [Total Orders],
+    "Customers", COUNTROWS(Customers),
+    "Products", COUNTROWS(Products),
+    "Stores", COUNTROWS(Stores),
+    "Calendar Days", COUNTROWS('Calendar'),
+    "Missing Discounts", COALESCE(COUNTROWS(FILTER(Sales, ISBLANK(Sales[Discount_Pct]))), 0)
+)
