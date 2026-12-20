@@ -6,7 +6,7 @@ An interactive Power BI portfolio project that transforms a synthetic retail sal
 
 **Portfolio report:** [View the PDF](Retail_Sales_PowerBI_Portfolio.pdf)
 
-**Interactive dashboard:** [Open in browser](https://tarnajit.github.io/Retail-Sales-PowerBI-Dashboard/)
+**Interactive dashboard:** [Open in browser](https://tarnajit.github.io/Sales-Microsoft-PowerBI-Dashboard/)
 
 ## Executive Overview
 
@@ -90,7 +90,7 @@ See the [full DAX measures](documentation/DAX_Measures.dax), [validation results
 3. Select **Home → Refresh** if the visuals require a refresh. The source data is embedded in the Power Query partitions, so no machine-specific Excel file path is needed.
 4. Use the report page tabs, dropdown slicers and interactive visuals to explore results.
 
-For a browser-only alternative, [view the interactive retail sales dashboard](https://tarnajit.github.io/Retail-Sales-PowerBI-Dashboard/). The browser preview is separate from the native editable Power BI report.
+For a browser-only alternative, [view the interactive retail sales dashboard](https://tarnajit.github.io/Sales-Microsoft-PowerBI-Dashboard/). The browser preview is separate from the native editable Power BI report.
 
 ## Repository contents
 
