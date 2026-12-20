@@ -4,6 +4,8 @@ An interactive Power BI portfolio project that transforms a synthetic retail sal
 
 **Tools:** Microsoft Power BI Desktop · Power Query (M) · DAX · Microsoft Excel · PBIP (Power BI Project)
 
+**Portfolio report:** [View the PDF](Retail_Sales_PowerBI_Portfolio.pdf)
+
 ## Executive Overview
 
 ![Executive overview](images/Executive_Overview.webp)
